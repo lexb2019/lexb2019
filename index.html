@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wellness Blood Pressure Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app__header">
+        <div>
+          <p class="eyebrow">Wellness tool</p>
+          <h1>Blood Pressure Tracker</h1>
+          <p class="subhead">
+            Three readings one minute apart. First reading is discarded; the final
+            result averages readings two and three.
+          </p>
+        </div>
+        <button id="resetSession" class="ghost">Reset session</button>
+      </header>
+
+      <section class="card">
+        <h2>Session setup</h2>
+        <div class="grid">
+          <label>
+            Rest timer (60–90 seconds)
+            <div class="range-row">
+              <input id="restDuration" type="range" min="60" max="90" value="60" />
+              <span id="restDurationValue">60s</span>
+            </div>
+          </label>
+          <label>
+            Posture
+            <select id="posture">
+              <option value="seated" selected>Seated</option>
+              <option value="standing">Standing</option>
+              <option value="lying">Lying down</option>
+            </select>
+          </label>
+          <label>
+            Arm
+            <select id="arm">
+              <option value="left" selected>Left</option>
+              <option value="right">Right</option>
+            </select>
+          </label>
+          <label>
+            Cuff fit
+            <select id="cuffFit">
+              <option value="snug" selected>Snug, 1 finger under edge</option>
+              <option value="loose">Loose</option>
+              <option value="tight">Too tight</option>
+            </select>
+          </label>
+          <label>
+            Time of day
+            <select id="timeOfDay">
+              <option value="AM">AM</option>
+              <option value="PM">PM</option>
+            </select>
+          </label>
+          <div>
+            <span class="label">Common errors</span>
+            <div class="checkbox-group">
+              <label><input type="checkbox" id="errorTalking" /> Talking</label>
+              <label><input type="checkbox" id="errorLegs" /> Legs crossed</label>
+              <label
+                ><input type="checkbox" id="errorCaffeine" /> Caffeine or exercise
+                in last 30 minutes</label
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="meds">
+          <label for="medInput">Medication tags</label>
+          <div class="meds__row">
+            <input
+              id="medInput"
+              type="text"
+              placeholder="e.g., took amlodipine at 8:00"
+            />
+            <button id="addMed" class="secondary">Add tag</button>
+          </div>
+          <div id="medTags" class="tags"></div>
+        </div>
+        <button id="startSession" class="primary">Start rest timer</button>
+      </section>
+
+      <section class="card">
+        <h2>Reading workflow</h2>
+        <div id="sessionStatus" class="status">Session not started.</div>
+        <div class="timer">
+          <p class="timer__label" id="timerLabel">Rest countdown</p>
+          <div class="timer__display" id="timerDisplay">00:00</div>
+        </div>
+        <form id="readingForm" class="reading" autocomplete="off">
+          <div>
+            <label>
+              Systolic
+              <input id="systolic" type="number" min="60" max="240" required />
+            </label>
+          </div>
+          <div>
+            <label>
+              Diastolic
+              <input id="diastolic" type="number" min="40" max="140" required />
+            </label>
+          </div>
+          <button type="submit" class="primary">Save reading</button>
+        </form>
+        <div class="reading__notes">
+          <p id="readingProgress">Reading 1 of 3.</p>
+          <p class="muted">
+            Wait quietly, keep feet flat and arm supported at heart height.
+          </p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Session summary</h2>
+        <div id="summary" class="summary muted">
+          Complete the session to see your average.
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Logbook</h2>
+        <div id="logbook" class="logbook">
+          <p class="muted">No readings logged yet.</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
